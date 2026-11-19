@@ -19,5 +19,5 @@ def print_params():
     print("R =", R)
     print("Pair number =", PAIR_NUMBER)
     print("Random networks =", NUM_RANDOM)
-    print("Swap attempts = %d x edges" % SWAP_MULTIPLIER)
+    print(f"Swap attempts = {SWAP_MULTIPLIER:d} x edges")
     print("Seed =", SEED)
