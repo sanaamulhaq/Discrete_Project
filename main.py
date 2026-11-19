@@ -1,6 +1,9 @@
 # testing importdata.py
-# 
+#
 import importdata
+import params
+
+params.print_params()
 
 raw = importdata.read_pairs("data/email-Eu-core.txt")
 edges = importdata.clean_edges(raw)
@@ -15,7 +18,7 @@ internal = importdata.count_internal(edges, dept_of, members)
 top20 = importdata.top_20(internal)
 
 
-R = 1360 # 658 + 702
+R = params.R # 658 + 702
 A, B = importdata.find_pair(R, top20)
 print("Dept A: ", A, "Dept B: ", B)
 
