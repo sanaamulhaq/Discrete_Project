@@ -33,6 +33,6 @@ print("Class Department: ", A, "Dept", B)
 
 for k in range(13):
     print(k+1, "    ", counts_a[k], "     ", counts_b[k])
-#
-# print("A: ", len(members[A]), "nodes, ", len(sub_a), "edges")
-# print("B: ", len(members[B]), "nodes, ", len(sub_b), "edges")
+
+print("A: ", len(members[A]), "nodes, ", len(sub_a), "edges")
+print("B: ", len(members[B]), "nodes, ", len(sub_b), "edges")
