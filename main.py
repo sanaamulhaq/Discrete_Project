@@ -2,8 +2,10 @@
 #
 import importdata
 import params
+import triads
 
 params.print_params()
+
 
 raw = importdata.read_pairs("data/email-Eu-core.txt")
 edges = importdata.clean_edges(raw)
@@ -24,6 +26,13 @@ print("Dept A: ", A, "Dept B: ", B)
 
 sub_a = importdata.induced_subgraph(edges, members[A])
 sub_b = importdata.induced_subgraph(edges, members[B])
+counts_a = triads.triad_census(sub_a)
+counts_b = triads.triad_census(sub_b)
 
-print("A: ", len(members[A]), "nodes, ", len(sub_a), "edges")
-print("B: ", len(members[B]), "nodes, ", len(sub_b), "edges")
+print("Class Department: ", A, "Dept", B)
+
+for k in range(13):
+    print(k+1, "    ", counts_a[k], "     ", counts_b[k])
+#
+# print("A: ", len(members[A]), "nodes, ", len(sub_a), "edges")
+# print("B: ", len(members[B]), "nodes, ", len(sub_b), "edges")
