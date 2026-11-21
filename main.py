@@ -36,3 +36,32 @@ for k in range(13):
 
 print("A: ", len(members[A]), "nodes, ", len(sub_a), "edges")
 print("B: ", len(members[B]), "nodes, ", len(sub_b), "edges")
+
+
+# T5 - T7: random graphs, z-scores and chart
+from randomize import randomize
+from zscores import zscores, print_table
+from plot import plot_zscores
+
+n_random = 20 + R % 31          # 47 random graphs
+mult = 5 + R % 6                # attempts = 9 x edges
+
+
+def random_counts(sub):
+    attempts = mult * len(sub)
+    result = []
+    for i in range(n_random):
+        g = randomize(sub, attempts, R + i)     # seed R + i for graph i
+        result.append(triads.triad_census(g))
+    return result
+
+
+rand_a = random_counts(sub_a)
+rand_b = random_counts(sub_b)
+
+z_a, mean_a, std_a = zscores(counts_a, rand_a)
+z_b, mean_b, std_b = zscores(counts_b, rand_b)
+print_table("Dept " + str(A), counts_a, z_a, mean_a, std_a)
+print_table("Dept " + str(B), counts_b, z_b, mean_b, std_b)
+
+plot_zscores(z_a, z_b, A, B, R, "zscores.png")
