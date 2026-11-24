@@ -50,7 +50,11 @@ We removed self loops and duplicate edges first, so 25571 edges became 24929.
 
 - main.py - runs everything
 
-We did not use networkx or any graph library. Everything is written by us using lists, sets and dicts.
+- check_census.py - only for checking our T4 counts against nx.triadic_census (needs pip install networkx)
+
+We did not use networkx or any graph library in our solution. Everything is written by us using lists, sets and dicts.
+
+The only exception is check_census.py, which we used to check our T4 counts against nx.triadic_census, as the project statement allows. It is not used by main.py. networkx uses a different class order, so the script maps its triad names to our class numbers. Both departments match.
 
 ## Results
 
