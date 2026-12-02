@@ -1,5 +1,9 @@
-# testing importdata.py
-#
+# CS1005 Discrete Structures - Network Motifs project
+# R = 658 + 702 = 1360
+# Pair number = 1360 mod 190 = 30 -> (1, 13) -> Dept 4 and Dept 36
+# Random networks = 20 + (1360 mod 31) = 47
+# Swap attempts = (5 + (1360 mod 6)) x edges = 9 x edges
+# Seed = 1360 (R + i for random graph i)
 import importdata
 import params
 import triads
@@ -43,8 +47,8 @@ from randomize import randomize
 from zscores import zscores, print_table
 from plot import plot_zscores
 
-n_random = 20 + R % 31          # 47 random graphs
-mult = 5 + R % 6                # attempts = 9 x edges
+n_random = params.NUM_RANDOM     # 47 random graphs
+mult = params.SWAP_MULTIPLIER    # attempts = 9 x edges
 
 
 def random_counts(sub):
